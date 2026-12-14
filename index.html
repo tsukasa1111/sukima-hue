@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffcf2">
+  <title>いろおぼえ｜2秒で覚える色あわせゲーム</title>
+  <meta name="description" content="2秒だけ見える色を覚えて、スライダーで再現しよう。今日のお題はみんな同じ3色。300点満点で、あなたは何点？">
+  <link rel="icon" href="./flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./game.js"></script>
+  <!-- share -->
+  <link rel="canonical" href="https://tsukasa1111.github.io/sukima-hue/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="すきま百貨店">
+  <meta property="og:title" content="いろおぼえ｜2秒で覚える色あわせゲーム">
+  <meta property="og:description" content="2秒だけ見える色を覚えて、スライダーで再現しよう。今日のお題はみんな同じ3色。300点満点で、あなたは何点？">
+  <meta property="og:url" content="https://tsukasa1111.github.io/sukima-hue/">
+  <meta property="og:image" content="https://tsukasa1111.github.io/sukima-hue/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="いろおぼえ｜2秒で覚える色あわせゲーム">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
+</head>
+<body>
+  <div class="safe-actions"><header>
+    <a href="../sukima-arcade/">← すきま百貨店</a>
+    <time id="day"></time>
+  </header></div>
+  <main>
+    <section id="intro" class="layout">
+      <div class="visual logo">
+        <img id="flower" width="460" height="460" src="./flower.svg" alt="">
+      </div>
+      <div class="copy">
+        <div class="eyebrow" lang="en">IROOBOE</div>
+        <h1>いろおぼえ</h1>
+        <p>2秒だけ見える色を覚えて、<br>スライダーでそっくりに再現しよう。</p>
+        <button id="start" class="primary">今日の3色に挑戦<span class="arrow" aria-hidden="true">→</span></button>
+        <p class="note" id="record">毎日 0:00 にお題が変わります（日本時間）</p>
+        <noscript>JavaScriptを有効にして遊んでください。</noscript>
+      </div>
+    </section>
+    <section class="layout" id="game" hidden>
+      <div class="visual" id="swatch" aria-hidden="true"></div>
+      <div class="copy">
+        <div class="step" aria-label="進み具合">
+          <span id="round"></span>
+          <div id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <h2 id="prompt" tabindex="-1"></h2>
+        <div id="memorize">
+          <div id="timer" aria-hidden="true"><span id="seconds"></span><small>秒</small></div>
+          <div id="bar"></div>
+        </div>
+        <form id="match" hidden>
+          <label>色あい<input type="range" id="h" min="0" max="359" value="180"><span id="hValue"></span></label>
+          <label>鮮やかさ<input type="range" id="s" min="0" max="100" value="50"><span id="sValue"></span></label>
+          <label>明るさ<input type="range" id="l" min="0" max="100" value="50"><span id="lValue"></span></label>
+          <button class="primary">この色に決める<span class="arrow" aria-hidden="true">→</span></button>
+        </form>
+        <div id="answer" hidden>
+          <div class="points"><span id="points"></span><small> / 100</small></div>
+          <button id="next" class="primary"><span></span><span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="result" class="layout" hidden>
+      <div class="visual" id="pairs"></div>
+      <div class="copy">
+        <div class="eyebrow">今日のいろおぼえ</div>
+        <h2 id="comment" tabindex="-1"></h2>
+        <div class="points"><span id="total"></span><small> / 300</small></div>
+        <div class="actions">
+          <button id="share" class="primary">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v11h16V10M12 15V2m-5 5 5-5 5 5"/></svg>
+            <span>結果をシェア</span>
+          </button>
+          <button id="save">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 2v13m-5-5 5 5 5-5"/></svg>
+            画像を保存
+          </button>
+        </div>
+        <div id="message" role="status"></div>
+        <textarea id="manual" aria-label="共有用のテキスト" rows="4" hidden readonly></textarea>
+        <button id="retry" class="link">もう一度遊ぶ</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span id="foot">全3問 &nbsp; / &nbsp; 300点満点</span>
+    <span class="spectrum" aria-hidden="true"></span>
+  </footer>
+</body>
+</html>
